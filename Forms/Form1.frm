@@ -19,6 +19,23 @@ Begin VB.Form Form1
    ScaleHeight     =   9780
    ScaleWidth      =   10335
    StartUpPosition =   3  'Windows-Standard
+   Begin VB.CommandButton BtnTestTryCheckExtensions 
+      Caption         =   "TryCheckExtensions"
+      BeginProperty Font 
+         Name            =   "Segoe UI"
+         Size            =   9
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+      Height          =   375
+      Left            =   8400
+      TabIndex        =   51
+      Top             =   9000
+      Width           =   1815
+   End
    Begin VB.CommandButton Command1 
       Caption         =   "Command1"
       BeginProperty Font 
@@ -1014,9 +1031,9 @@ Private Sub BtnTestStartWaitCalc_Click()
 End Sub
 
 Private Sub BtnPathCreate_Click()
-    Dim s As String: s = TxtPFN.Text
+    Dim s As String: s = TxtPFN.text
     If Len(s) = 0 Then Exit Sub
-    Set m_PFN = MNew.PathFileName(TxtPFN.Text)
+    Set m_PFN = MNew.PathFileName(TxtPFN.text)
     If m_PFN.PathExists Then
         MsgBox "Path already exists: " & vbCrLf & m_PFN.Path
     Else
@@ -1026,9 +1043,9 @@ Private Sub BtnPathCreate_Click()
 End Sub
 
 Private Sub BtnPathDelete_Click()
-    Dim s As String: s = TxtPFN.Text
+    Dim s As String: s = TxtPFN.text
     If Len(s) = 0 Then Exit Sub
-    Set m_PFN = MNew.PathFileName(TxtPFN.Text)
+    Set m_PFN = MNew.PathFileName(TxtPFN.text)
     If m_PFN.PathExists Then
         m_PFN.PathDelete
         If m_PFN.PathExists Then
@@ -1040,9 +1057,9 @@ Private Sub BtnPathDelete_Click()
 End Sub
 
 Private Sub BtnCreatePathFileName_Click()
-    Dim s As String: s = TxtPFN.Text
+    Dim s As String: s = TxtPFN.text
     If Len(s) = 0 Then Exit Sub
-    Set m_PFN = MNew.PathFileName(TxtPFN.Text)
+    Set m_PFN = MNew.PathFileName(TxtPFN.text)
     If Not m_PFN.PathExists Then m_PFN.PathCreate
     If m_PFN.PathExists Then
         If m_PFN.Exists Then
@@ -1054,6 +1071,16 @@ Private Sub BtnCreatePathFileName_Click()
     Else
         MsgBox "Could not create Path: " & vbCrLf & m_PFN.Path
     End If
+End Sub
+
+Private Sub BtnTestTryCheckExtensions_Click()
+    Dim myExts() As String: myExts = Split("*.txt;*.dat", ";")
+    Dim pfn As PathFileName
+    Dim i As Long
+    Set pfn = MNew.PathFileName("MeineDatei.dat")
+    If pfn.TryCheckExtensions(myExts, i) Then MsgBox myExts(i)
+    Set pfn = MNew.PathFileName("MeineDatei.txt")
+    If pfn.TryCheckExtensions(myExts, i) Then MsgBox myExts(i)
 End Sub
 
 Private Sub BtnTestUnicode_Click()
@@ -1077,22 +1104,22 @@ Private Sub Form_Load()
     Call AddExamples:
     CreatePFN 0
 End Sub
-Private Sub BtnDrive_Click():        m_PFN.Drive = TxtDrive.Text:               View_Update: End Sub
-Private Sub BtnExtension_Click():    m_PFN.Extension = TxtExtension.Text:       View_Update: End Sub
-Private Sub BtnFileName_Click():     m_PFN.FileName = TxtFileName.Text:         View_Update: End Sub
-Private Sub BtnFileNameOnly_Click(): m_PFN.FileNameOnly = TxtFileNameOnly.Text: View_Update: End Sub
-Private Sub BtnPath_Click():         m_PFN.Path = TxtPath.Text:                 View_Update: End Sub
-Private Sub BtnPathOnly_Click():     m_PFN.PathOnly = TxtPathOnly.Text:         View_Update: End Sub
-Private Sub BtnPFN_Click():      Set m_PFN = MNew.PathFileName(TxtPFN.Text):    View_Update: End Sub
+Private Sub BtnDrive_Click():        m_PFN.Drive = TxtDrive.text:               View_Update: End Sub
+Private Sub BtnExtension_Click():    m_PFN.Extension = TxtExtension.text:       View_Update: End Sub
+Private Sub BtnFileName_Click():     m_PFN.FileName = TxtFileName.text:         View_Update: End Sub
+Private Sub BtnFileNameOnly_Click(): m_PFN.FileNameOnly = TxtFileNameOnly.text: View_Update: End Sub
+Private Sub BtnPath_Click():         m_PFN.Path = TxtPath.text:                 View_Update: End Sub
+Private Sub BtnPathOnly_Click():     m_PFN.PathOnly = TxtPathOnly.text:         View_Update: End Sub
+Private Sub BtnPFN_Click():      Set m_PFN = MNew.PathFileName(TxtPFN.text):    View_Update: End Sub
 Private Sub BtnTempPath_Click():    MsgBox m_PFN.TempPath: End Sub
 Private Sub BtnUserPath_Click():    MsgBox m_PFN.UserPath: End Sub
 
 Private Sub Form_Resize()
-    Dim L As Single: L = LstBsps.Left
-    Dim T As Single: T = LstBsps.Top
-    Dim W As Single: W = LstBsps.Width 'Me.ScaleWidth
-    Dim H As Single: H = Me.ScaleHeight - T
-    If W > 0 And H > 0 Then LstBsps.Move L, T, W, H
+    Dim l As Single: l = LstBsps.Left
+    Dim t As Single: t = LstBsps.Top
+    Dim w As Single: w = LstBsps.Width 'Me.ScaleWidth
+    Dim H As Single: H = Me.ScaleHeight - t
+    If w > 0 And H > 0 Then LstBsps.Move l, t, w, H
 End Sub
 
 Private Sub LstBsps_Click()
@@ -1103,23 +1130,23 @@ Sub CreatePFN(ByVal i As Long)
     View_Update
 End Sub
 Private Sub View_Clear()
-             TxtPFN.Text = "": LblPFNQuoted.Caption = "": LblPFNShorted.Caption = ""
-           TxtDrive.Text = "":     TxtPathOnly.Text = "":          TxtPath.Text = ""
-    TxtFileNameOnly.Text = "":    TxtExtension.Text = "":      TxtFileName.Text = ""
+             TxtPFN.text = "": LblPFNQuoted.Caption = "": LblPFNShorted.Caption = ""
+           TxtDrive.text = "":     TxtPathOnly.text = "":          TxtPath.text = ""
+    TxtFileNameOnly.text = "":    TxtExtension.text = "":      TxtFileName.text = ""
     LblPathCount.Caption = "":    LstPaths.Clear
 End Sub
 Private Sub View_Update()
     Dim li As Long: li = LstPaths.ListIndex
     View_Clear
-    TxtPFN.Text = m_PFN.Value
+    TxtPFN.text = m_PFN.Value
     LblPFNQuoted.Caption = m_PFN.Quoted
     LblPFNShorted.Caption = m_PFN.Shorted(35)
-    TxtDrive.Text = m_PFN.Drive
-    TxtPathOnly.Text = m_PFN.PathOnly
-    TxtPath.Text = m_PFN.Path
-    TxtFileNameOnly.Text = m_PFN.FileNameOnly
-    TxtExtension.Text = m_PFN.Extension
-    TxtFileName.Text = m_PFN.FileName
+    TxtDrive.text = m_PFN.Drive
+    TxtPathOnly.text = m_PFN.PathOnly
+    TxtPath.text = m_PFN.Path
+    TxtFileNameOnly.text = m_PFN.FileNameOnly
+    TxtExtension.text = m_PFN.Extension
+    TxtFileName.text = m_PFN.FileName
     LblPathCount.Caption = m_PFN.PathCount
     LblPathOrFile.Caption = IIf(m_PFN.IsFile, "file", "path")
     
